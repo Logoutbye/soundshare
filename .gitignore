@@ -1,0 +1,31 @@
+# OS and editor files
+.DS_Store
+.idea/
+*.iml
+xcuserdata/
+*.xcuserstate
+
+# Local configuration and signing material
+.env
+.env.*
+local.properties
+keystore.properties
+signing.properties
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pfx
+*.key
+*.pem
+*.mobileprovision
+*.provisionprofile
+
+# Generated builds and local tooling
+/android/.kotlin/
+/android/.cxx/
+/macOS/build/
+.vercel/
+*.dmg
+*.apk
+*.aab

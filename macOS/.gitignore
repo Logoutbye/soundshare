@@ -1,0 +1,6 @@
+.build/
+.build-native/
+.build-cache/
+.swiftpm/
+*.app/
+dist/
