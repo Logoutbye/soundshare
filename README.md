@@ -2,6 +2,8 @@
 
 Play one sound on more than one pair of headphones. SoundShare includes native macOS and Android apps and their download website.
 
+[Download the macOS preview](https://github.com/Logoutbye/soundshare/releases/latest/download/SoundShare-macOS-arm64.dmg) · [Download the Android preview](https://github.com/Logoutbye/soundshare/releases/latest/download/SoundShare-Android.apk)
+
 | Directory | Project | Requirements |
 | --- | --- | --- |
 | [macOS](macOS/README.md) | SwiftUI app and Core Audio routing | Apple silicon, macOS 14 or later |
@@ -16,7 +18,7 @@ Play one sound on more than one pair of headphones. SoundShare includes native m
 ## Publish
 
 1. Create a GitHub release and attach the macOS installer as `SoundShare-macOS-arm64.dmg` and the Android installer as `SoundShare-Android.apk`. Keep these asset names on each release so the website's download URLs continue to work.
-2. Import the repository into Vercel as a Next.js project with `website` as its Root Directory. Set `SOUNDSHARE_REPOSITORY_URL` to the public repository URL before deploying. See the [website guide](website/README.md) for custom download URLs.
+2. Import the repository into Vercel as a Next.js project with `website` as its Root Directory. The site uses the latest SoundShare release by default. See the [website guide](website/README.md) for custom download URLs.
 
 ## License
 
