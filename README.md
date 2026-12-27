@@ -4,6 +4,8 @@ Play one sound on more than one pair of headphones. SoundShare includes native m
 
 [Download the macOS preview](https://github.com/Logoutbye/soundshare/releases/latest/download/SoundShare-macOS-arm64.dmg) · [Download the Android preview](https://github.com/Logoutbye/soundshare/releases/latest/download/SoundShare-Android.apk)
 
+If macOS says Apple could not verify SoundShare, see [macOS first-launch help](macOS/README.md#macos-first-launch-help).
+
 | Directory | Project | Requirements |
 | --- | --- | --- |
 | [macOS](macOS/README.md) | SwiftUI app and Core Audio routing | Apple silicon, macOS 14 or later |

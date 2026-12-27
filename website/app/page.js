@@ -52,7 +52,7 @@ export default function Home() {
               <h2><Icon aria-hidden="true" /> {name}</h2>
               <p>{line}</p>
               <a className="btn" href={link[id]}>Download {id === "mac" ? "DMG" : "APK"}</a>
-              <small>{needs} · <a href="/devices#install">Install help</a></small>
+              <small>{needs} · {id === "mac" ? <a href="/devices#mac-install">Mac won’t open the app?</a> : <a href="/devices#install">Install help</a>}</small>
             </article>
           ))}
         </section>

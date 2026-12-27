@@ -8,7 +8,7 @@ SoundShare is a native macOS app for playing the Mac's default sound output thro
 
 The current build targets an Apple silicon Mac running macOS 14 or later. It is signed locally and is not notarized for general distribution.
 
-1. Open SoundShare.app. For installation, open the DMG and drag SoundShare into Applications. Use the [build from source](#build-from-source) commands to create both the app and the installer locally.
+1. Open the DMG, drag SoundShare into Applications, then open SoundShare. If macOS blocks the first launch, see [macOS first-launch help](#macos-first-launch-help). Use the [build from source](#build-from-source) commands to create both the app and the installer locally.
 2. Connect wired headphones, pair Bluetooth headphones, or attach another audio device in macOS. Available outputs appear automatically. **Refresh devices** checks three times while macOS prepares the audio stream. If a pair is missing, check that it is connected to this Mac in Bluetooth and appears in System Settings → Sound → Output.
 3. Click an output to use it immediately. Click more outputs to share, or click a checked output to remove it. Connected headphones join automatically at launch and on connection. If you uncheck a pair, it stays off until you reconnect it or restart the app. Mac speakers are listed last and only join if you check them. Expand an output to adjust its individual volume. Some outputs only support volume on the device.
 4. Play audio in another app. The other app should use the Mac's default sound output. Apps with their own output selector may need that setting changed to **System Default**.
@@ -19,6 +19,21 @@ The app allows any number of selected outputs. macOS and the connected devices d
 When one listener disconnects, SoundShare keeps the other listeners on the shared output. If macOS switches to a newly connected output, SoundShare attempts to restore the existing selection. New headphones join automatically in the background. To switch manually, use the picker or change the Mac’s output after discovery.
 
 Expand a device and click its speaker icon to silence only that listener. This sets the device volume to zero. Click again to restore its previous level while the app is running. For devices without a slider, uncheck the device to leave the group.
+
+### macOS first-launch help
+
+If macOS says “Apple could not verify ‘SoundShare’ is free of malware,” use these steps only for the preview downloaded from the [official SoundShare GitHub Releases](https://github.com/Logoutbye/soundshare/releases/latest).
+
+1. Open the DMG and drag SoundShare into Applications.
+2. Open Terminal and run:
+
+   ```sh
+   xattr -cr /Applications/SoundShare.app
+   ```
+
+3. Open SoundShare from Applications again.
+
+The command clears extended attributes, including the download quarantine flag, from the installed app. The preview still has no Apple notarization. You can also use **Open Anyway** in **System Settings → Privacy & Security** after trying to launch SoundShare. [Apple’s first-launch instructions](https://support.apple.com/en-us/102445)
 
 ### Independent outputs (macOS 14.2 or later)
 
