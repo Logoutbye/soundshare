@@ -1,12 +1,12 @@
 import SwiftUI
 import CoreAudio
 
-@main struct ShareSoundApp: App {
+@main struct SoundShareApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @ObservedObject private var model = OutputModel.shared
 
     var body: some Scene {
-        Window("ShareSound", id: "outputs") {
+        Window("SoundShare", id: "outputs") {
             OutputPicker(model: model)
         }
         .windowResizability(.contentSize)
@@ -36,7 +36,7 @@ import CoreAudio
                                isOn: Binding(get: { model.independent }, set: model.chooseIndependent))
                             .disabled(model.busy || model.active || !model.selected.isEmpty)
                         Text(model.independent
-                             ? "Each listener gets a separate audio stream so others can keep listening when someone joins or leaves. macOS requires System Audio Recording access. ShareSound doesn’t save audio."
+                             ? "Each listener gets a separate audio stream so others can keep listening when someone joins or leaves. macOS requires System Audio Recording access. SoundShare doesn’t save audio."
                              : "macOS sends sound to one shared group. Adding or removing a device may briefly interrupt everyone. No recording access is needed.")
                             .font(.callout).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -55,9 +55,9 @@ import CoreAudio
         MenuBarExtra {
             MenuBarPanel(model: model)
         } label: {
-            Image(nsImage: ShareSoundMark.menuBarImage)
-                .accessibilityLabel(model.active ? "ShareSound — sharing audio" : "ShareSound")
-                .help(model.active ? "ShareSound — sharing with \(model.selected.count) outputs" : "ShareSound — Listen with me")
+            Image(nsImage: SoundShareMark.menuBarImage)
+                .accessibilityLabel(model.active ? "SoundShare — sharing audio" : "SoundShare")
+                .help(model.active ? "SoundShare — sharing with \(model.selected.count) outputs" : "SoundShare — Listen with me")
         }
         .menuBarExtraStyle(.window)
     }
@@ -73,12 +73,12 @@ private struct MenuBarPanel: View {
             OutputPicker(model: model, compact: true)
             Divider()
             HStack {
-                Button("Open ShareSound") {
+                Button("Open SoundShare") {
                     openWindow(id: "outputs")
                     NSApp.activate(ignoringOtherApps: true)
                 }
                 Spacer()
-                Button("Quit ShareSound") { NSApp.terminate(nil) }
+                Button("Quit SoundShare") { NSApp.terminate(nil) }
             }
             .buttonStyle(.borderless)
             .font(.system(size: 12))
@@ -169,7 +169,7 @@ struct OutputPicker: View {
                 HStack(spacing: 10) {
                     brandMark(size: 52)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("ShareSound").font(.system(size: 16, weight: .semibold))
+                        Text("SoundShare").font(.system(size: 16, weight: .semibold))
                         Text(outputStatus)
                             .font(.system(size: 12)).foregroundStyle(.secondary)
                     }
@@ -182,7 +182,7 @@ struct OutputPicker: View {
                     NativeAnimatedBrandMark()
                         .frame(width: 112, height: 112)
                         .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
-                    Text("ShareSound")
+                    Text("SoundShare")
                         .font(.system(size: 21, weight: .semibold))
                     Text(outputStatus)
                         .font(.system(size: 13)).foregroundStyle(.secondary)
@@ -235,8 +235,8 @@ struct OutputPicker: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help("ShareSound Settings")
-                .accessibilityLabel("ShareSound Settings")
+                .help("SoundShare Settings")
+                .accessibilityLabel("SoundShare Settings")
             }
             if let result = model.scanResult {
                 VStack(alignment: .leading, spacing: 3) {
@@ -309,7 +309,7 @@ struct OutputPicker: View {
                             }
                             .buttonStyle(.plain)
                             .help(level == 0 ? "Unmute \(item.name)" : "Mute only \(item.name)")
-                            ShareSoundVolumeSlider(value: Binding(get: { model.volumes[item.id] ?? level },
+                            SoundShareVolumeSlider(value: Binding(get: { model.volumes[item.id] ?? level },
                                 set: { model.setVolume($0, for: [item]) }))
                                 .frame(height: 24)
                                 .accessibilityLabel("Volume for \(item.name)")
@@ -336,7 +336,7 @@ struct OutputPicker: View {
     }
 }
 
-private struct ShareSoundVolumeSlider: View {
+private struct SoundShareVolumeSlider: View {
     @Binding var value: Double
     var body: some View {
         GeometryReader { geometry in

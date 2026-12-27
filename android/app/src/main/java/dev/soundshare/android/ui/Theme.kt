@@ -1,4 +1,4 @@
-package dev.sharesound.android.ui
+package dev.soundshare.android.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
  * Black, white and grey, like the Mac app. Follows the phone's light/dark setting.
  */
 @Composable
-fun ShareSoundTheme(content: @Composable () -> Unit) {
+fun SoundShareTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
     val colors = when {
         dark -> darkColorScheme(

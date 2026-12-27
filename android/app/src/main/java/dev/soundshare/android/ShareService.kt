@@ -1,4 +1,4 @@
-package dev.sharesound.android
+package dev.soundshare.android
 
 import android.app.Activity
 import android.app.Notification
@@ -57,7 +57,7 @@ class ShareService : Service() {
         val code = intent?.getIntExtra(EXTRA_CODE, Activity.RESULT_CANCELED) ?: Activity.RESULT_CANCELED
         val data = intent?.let { IntentCompat.getParcelableExtra(it, EXTRA_DATA, Intent::class.java) }
         if (code != Activity.RESULT_OK || data == null) {
-            fail("Android didn’t give ShareSound permission to copy sound.")
+            fail("Android didn’t give SoundShare permission to copy sound.")
             return START_NOT_STICKY
         }
 
@@ -147,7 +147,7 @@ class ShareService : Service() {
         )
         return Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_share)
-            .setContentTitle("ShareSound")
+            .setContentTitle("SoundShare")
             .setContentText("Sharing your phone’s sound")
             .setContentIntent(open)
             .setOngoing(true)
@@ -156,7 +156,7 @@ class ShareService : Service() {
     }
 
     companion object {
-        const val ACTION_STOP = "dev.sharesound.android.STOP"
+        const val ACTION_STOP = "dev.soundshare.android.STOP"
         const val EXTRA_CODE = "code"
         const val EXTRA_DATA = "data"
         private const val CHANNEL_ID = "sharing"

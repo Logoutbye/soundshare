@@ -1,6 +1,6 @@
 import CoreAudio
 import XCTest
-@testable import ShareSound
+@testable import SoundShare
 
 final class DiscoveryTests: XCTestCase {
     private let mac = Output(id: "mac", device: 1, name: "MacBook Pro Speakers",
@@ -45,8 +45,8 @@ final class DiscoveryTests: XCTestCase {
     }
 
     func testConnectedOutputsReadOnly() throws {
-        guard ProcessInfo.processInfo.environment["SHARESOUND_DISCOVERY"] == "1" else {
-            throw XCTSkip("Set SHARESOUND_DISCOVERY=1 to check the Mac’s actual output list.")
+        guard ProcessInfo.processInfo.environment["SOUNDSHARE_DISCOVERY"] == "1" else {
+            throw XCTSkip("Set SOUNDSHARE_DISCOVERY=1 to check the Mac’s actual output list.")
         }
         let ports = try CoreAudioSystem().outputs().filter { !$0.id.hasPrefix(SharingSession.prefix) }
             .sorted(by: Output.displayOrder)

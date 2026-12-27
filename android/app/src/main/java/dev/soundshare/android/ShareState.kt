@@ -1,4 +1,4 @@
-package dev.sharesound.android
+package dev.soundshare.android
 
 import android.app.Application
 import android.os.Handler

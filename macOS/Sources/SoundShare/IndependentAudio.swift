@@ -95,8 +95,8 @@ final class SystemMix {
             mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
         var size: UInt32 = 4
         try requireAudio(AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &key, 4,
-            &pid, &size, &process), "identify ShareSound’s audio process")
-        guard process != 0 else { throw AudioFailure("Cannot exclude ShareSound from the mix.") }
+            &pid, &size, &process), "identify SoundShare’s audio process")
+        guard process != 0 else { throw AudioFailure("Cannot exclude SoundShare from the mix.") }
         return process
     }
 
@@ -110,11 +110,11 @@ final class SystemMix {
         var size: UInt32 = 0
         var key = AudioObjectPropertyAddress(mSelector: kAudioTapPropertyFormat,
             mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
-        description.name = "ShareSound • App audio"
+        description.name = "SoundShare • App audio"
         description.isPrivate = true
         try requireAudio(AudioHardwareCreateProcessTap(description, &tap), "access app audio. Check System Audio Recording permission")
         let spec: [String: Any] = [
-            kAudioAggregateDeviceNameKey: "ShareSound Input",
+            kAudioAggregateDeviceNameKey: "SoundShare Input",
             kAudioAggregateDeviceUIDKey: SharingSession.prefix + UUID().uuidString,
             kAudioAggregateDeviceIsPrivateKey: true,
             kAudioAggregateDeviceTapAutoStartKey: true,

@@ -5,5 +5,5 @@ export const Laptop = ({ src, alt }) => (
   </div>
 );
 export const Phone = ({ src }) => (
-  <div className="phone">{src ? <img src={src} alt="ShareSound on Android" /> : <img className="mark" src="/logo.svg" alt="" />}</div>
+  <div className="phone">{src ? <img src={src} alt="SoundShare on Android" /> : <img className="mark" src="/logo.svg" alt="" />}</div>
 );

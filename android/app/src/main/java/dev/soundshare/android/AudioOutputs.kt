@@ -1,4 +1,4 @@
-package dev.sharesound.android
+package dev.soundshare.android
 
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothManager
@@ -55,7 +55,7 @@ class AudioOutputs(context: Context) {
 
     /**
      * The output Android is using for music right now. The original sound already plays
-     * there, so ShareSound only copies it to the *other* outputs.
+     * there, so SoundShare only copies it to the *other* outputs.
      */
     fun current(outputs: List<Output>): Int? {
         if (Build.VERSION.SDK_INT >= 33) {

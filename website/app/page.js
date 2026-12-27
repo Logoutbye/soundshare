@@ -8,7 +8,7 @@ import { Laptop, Phone } from "./devices";
 import { Nav, Footer } from "./chrome";
 
 const steps = [
-  [FiBluetooth, "Connect normally", "Pair your headphones in Bluetooth settings, then open ShareSound."],
+  [FiBluetooth, "Connect normally", "Pair your headphones in Bluetooth settings, then open SoundShare."],
   [FiVolume2, "Your own volume", "Use the slider or your headphone gestures. Only your volume changes."],
   [FiUsers, "Come and go", "Disconnect or join anytime. Everyone else keeps listening."],
   [FiShield, "Party Mode", "Helps stop one person’s tap from pausing the music for everyone."],
@@ -17,7 +17,7 @@ const steps = [
 export default function Home() {
   const apps = [
     { id: "mac", name: "macOS", Icon: FaApple, line: "Wireless and wired headphones, together.", needs: "M series Macs · macOS 14 or later",
-      art: <img className="pop" src={shot("mac")} alt="ShareSound on Mac, sharing to three headphones" /> },
+      art: <img className="pop" src={shot("mac")} alt="SoundShare on Mac, sharing to three headphones" /> },
     { id: "android", name: "Android", Icon: FaAndroid, line: "Wired and Bluetooth headphones, together.", needs: "Android 10 or later",
       art: <Phone src={shot("android")} /> },
   ];
@@ -25,7 +25,7 @@ export default function Home() {
     <>
       <Highlight />
       <Motion />
-      <a className="logo" href="#main" aria-label="ShareSound, back to top">
+      <a className="logo" href="#main" aria-label="SoundShare, back to top">
         <picture><source media="(prefers-reduced-motion: reduce)" srcSet="/logo.svg" /><img src="/logo-animated.svg" alt="" /></picture>
       </a>
       <Nav />
@@ -35,7 +35,7 @@ export default function Home() {
           <p>Play one sound on more than one pair of headphones.</p>
           <a className="btn get-mac" href={link.mac}><FaApple /> Download for macOS</a>
           <a className="btn alt get-android" href={link.android}><FaAndroid /> Download for Android</a>
-          <div className="tilt"><Laptop src={shot("hero")} alt="ShareSound running on a Mac" /></div>
+          <div className="tilt"><Laptop src={shot("hero")} alt="SoundShare running on a Mac" /></div>
         </section>
 
         <section className="how" data-reveal>

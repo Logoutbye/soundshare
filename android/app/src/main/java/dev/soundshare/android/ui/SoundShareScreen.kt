@@ -1,4 +1,4 @@
-package dev.sharesound.android.ui
+package dev.soundshare.android.ui
 
 import android.content.Intent
 import android.provider.Settings
@@ -64,13 +64,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.sharesound.android.Output
-import dev.sharesound.android.R
-import dev.sharesound.android.ShareState
+import dev.soundshare.android.Output
+import dev.soundshare.android.R
+import dev.soundshare.android.ShareState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ShareSoundScreen(onStart: () -> Unit, onStop: () -> Unit) {
+fun SoundShareScreen(onStart: () -> Unit, onStop: () -> Unit) {
     val s by ShareState.state.collectAsStateWithLifecycle()
     var showInfo by remember { mutableStateOf(false) }
 
@@ -81,7 +81,7 @@ fun ShareSoundScreen(onStart: () -> Unit, onStop: () -> Unit) {
                 title = {},
                 actions = {
                     IconButton(onClick = { showInfo = true }) {
-                        Icon(painterResource(R.drawable.ic_info), contentDescription = "About ShareSound")
+                        Icon(painterResource(R.drawable.ic_info), contentDescription = "About SoundShare")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -121,10 +121,10 @@ fun ShareSoundScreen(onStart: () -> Unit, onStop: () -> Unit) {
                             .size(128.dp)
                             .shadow(16.dp, RoundedCornerShape(30.dp), clip = false)
                             .clip(RoundedCornerShape(30.dp))
-                            .semantics { contentDescription = "ShareSound logo" },
+                            .semantics { contentDescription = "SoundShare logo" },
                     )
                     Spacer(Modifier.height(14.dp))
-                    Text("ShareSound", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
+                    Text("SoundShare", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
                     AnimatedContent(
                         targetState = if (s.sharing) "Sharing audio" else "Listen with me",
                         transitionSpec = { fadeIn() togetherWith fadeOut() },
@@ -379,10 +379,10 @@ private fun InfoSheet() {
         Modifier.padding(horizontal = 24.dp).padding(bottom = 32.dp).navigationBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("About ShareSound", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+        Text("About SoundShare", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
         InfoItem(
             "How it works",
-            "Pick two or more outputs and tap Start Sharing. ShareSound copies the sound your apps " +
+            "Pick two or more outputs and tap Start Sharing. SoundShare copies the sound your apps " +
                 "play and sends it to every selected output at once.",
         )
         InfoItem(
@@ -392,7 +392,7 @@ private fun InfoSheet() {
         )
         InfoItem(
             "Permissions",
-            "Android asks to “record or cast” the first time. ShareSound only uses the sound. " +
+            "Android asks to “record or cast” the first time. SoundShare only uses the sound. " +
                 "It never records your screen or microphone.",
         )
         InfoItem(

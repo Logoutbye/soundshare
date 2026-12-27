@@ -1,5 +1,5 @@
 import XCTest
-@testable import ShareSound
+@testable import SoundShare
 
 final class TransportKeyTests: XCTestCase {
     func testDefaultBlocksF8AndSubsequentHeadsetCommands() {

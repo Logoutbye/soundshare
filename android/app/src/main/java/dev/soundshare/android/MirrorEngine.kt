@@ -1,4 +1,4 @@
-package dev.sharesound.android
+package dev.soundshare.android
 
 import android.media.AudioAttributes
 import android.media.AudioFormat
@@ -60,7 +60,7 @@ class MirrorEngine(
         rec.startRecording()
         record = rec
         running = true
-        thread = Thread({ captureLoop(rec) }, "sharesound-capture").also { it.start() }
+        thread = Thread({ captureLoop(rec) }, "soundshare-capture").also { it.start() }
     }
 
     /** Make the set of playing outputs match [targets]. Safe to call repeatedly. */
@@ -158,7 +158,7 @@ class MirrorEngine(
                 .build()
             track.setPreferredDevice(output.info)
             track.play()
-            pump = Thread({ pumpLoop() }, "sharesound-out-${output.id}").also { it.start() }
+            pump = Thread({ pumpLoop() }, "soundshare-out-${output.id}").also { it.start() }
         }
 
         fun offer(chunk: ShortArray) {

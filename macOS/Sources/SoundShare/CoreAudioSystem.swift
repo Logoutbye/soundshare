@@ -180,7 +180,7 @@ struct CoreAudioSystem: AudioSystem {
             [kAudioSubDeviceUIDKey: output.id, kAudioSubDeviceDriftCompensationKey: index == 0 ? 0 : 1]
         }
         return [
-            kAudioAggregateDeviceNameKey: "ShareSound",
+            kAudioAggregateDeviceNameKey: "SoundShare",
             kAudioAggregateDeviceUIDKey: uid,
             kAudioAggregateDeviceIsPrivateKey: isPrivate ? 1 : 0,
             kAudioAggregateDeviceIsStackedKey: 1,

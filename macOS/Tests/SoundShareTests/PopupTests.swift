@@ -1,6 +1,6 @@
 import AppKit
 import XCTest
-@testable import ShareSound
+@testable import SoundShare
 
 final class PopupTests: XCTestCase {
     @MainActor func testCornerMaskSurvivesResizingAndReattachment() async throws {

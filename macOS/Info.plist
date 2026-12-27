@@ -2,17 +2,17 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleExecutable</key><string>ShareSound</string>
-    <key>CFBundleName</key><string>ShareSound</string>
-    <key>CFBundleDisplayName</key><string>ShareSound</string>
+    <key>CFBundleExecutable</key><string>SoundShare</string>
+    <key>CFBundleName</key><string>SoundShare</string>
+    <key>CFBundleDisplayName</key><string>SoundShare</string>
     <key>CFBundleIdentifier</key><string>dev.multiaudio.mac</string>
-    <key>CFBundleIconFile</key><string>ShareSoundIcon.icns</string>
+    <key>CFBundleIconFile</key><string>SoundShareIcon.icns</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>2.5</string>
     <key>CFBundleVersion</key><string>21</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>NSHighResolutionCapable</key><true/>
-    <key>NSAudioCaptureUsageDescription</key><string>ShareSound needs access to play app audio on each selected device separately. It doesn’t save or upload your audio.</string>
+    <key>NSAudioCaptureUsageDescription</key><string>SoundShare needs access to play app audio on each selected device separately. It doesn’t save or upload your audio.</string>
     <key>NSPrincipalClass</key><string>NSApplication</string>
 </dict>
 </plist>

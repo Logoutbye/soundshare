@@ -276,7 +276,7 @@ final class OutputModel: ObservableObject {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        if let url = Bundle.main.url(forResource: "ShareSoundIcon", withExtension: "icns"),
+        if let url = Bundle.main.url(forResource: "SoundShareIcon", withExtension: "icns"),
            let image = NSImage(contentsOf: url) {
             NSApp.applicationIconImage = image
         }

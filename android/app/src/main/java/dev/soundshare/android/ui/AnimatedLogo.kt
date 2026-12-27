@@ -1,4 +1,4 @@
-package dev.sharesound.android.ui
+package dev.soundshare.android.ui
 
 import android.provider.Settings
 import androidx.compose.foundation.Canvas
@@ -27,7 +27,7 @@ import kotlin.math.pow
 import kotlin.math.sin
 
 /**
- * The same animated mark as the Mac app (macOS/Sources/ShareSound/NativeAnimatedBrandMark.swift):
+ * The same animated mark as the Mac app (macOS/Sources/SoundShare/NativeAnimatedBrandMark.swift):
  * the band draws in, the cups pop, two listeners slide in, bob and "hear" sound waves.
  * Holds still if the phone has animations turned off.
  */

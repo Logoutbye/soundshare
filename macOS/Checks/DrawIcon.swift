@@ -16,7 +16,7 @@ import AppKit
                 // A small transparent inset leaves room for the macOS icon silhouette.
                 cg.translateBy(x: CGFloat(size) * 0.06, y: CGFloat(size) * 0.94)
                 cg.scaleBy(x: CGFloat(size) * 0.88 / 1024, y: -CGFloat(size) * 0.88 / 1024)
-                ShareSoundMark.draw(in: cg, background: true)
+                SoundShareMark.draw(in: cg, background: true)
                 NSGraphicsContext.restoreGraphicsState()
                 let suffix = scale == 2 ? "@2x" : ""
                 try bitmap.representation(using: .png, properties: [:])!.write(to: folder.appendingPathComponent("icon_\(points)x\(points)\(suffix).png"))

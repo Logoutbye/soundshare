@@ -1,4 +1,4 @@
-# ShareSound for Android
+# SoundShare for Android
 
 Play your phone's sound through two or more outputs at once (for example your speaker
 plus a Bluetooth headset), all inside one app. No other apps, no root.
@@ -8,7 +8,7 @@ plus a Bluetooth headset), all inside one app. No other apps, no root.
 ## Use it
 
 1. Connect headphones, a speaker, USB audio or Bluetooth in Android as usual.
-2. Open ShareSound. Every connected output is listed (wired, USB, Bluetooth). The one your phone is already using is ticked for you.
+2. Open SoundShare. Every connected output is listed (wired, USB, Bluetooth). The one your phone is already using is ticked for you.
 3. Tick at least one more. Each ticked output has its own volume slider (the current one follows the phone's volume).
 4. Tap **Start Sharing**. Allow the permissions Android asks for (first time only).
 5. Play music or video in any app. Tap **Stop Sharing** (or the notification's Stop) when done.
@@ -16,9 +16,9 @@ plus a Bluetooth headset), all inside one app. No other apps, no root.
 ## How it works
 
 Android 10+ lets an app copy the sound other apps play (`AudioPlaybackCapture`, behind a
-`MediaProjection` permission). ShareSound copies that sound and plays the copy on each extra
+`MediaProjection` permission). SoundShare copies that sound and plays the copy on each extra
 output with its own `AudioTrack` pinned to that device (`setPreferredDevice`). The original keeps
-playing on the phone's normal output, so ShareSound only adds outputs. It never silences or
+playing on the phone's normal output, so SoundShare only adds outputs. It never silences or
 replaces anything. After starting, it checks that Android really routed each copy to the device
 you chose, and removes any that were sent elsewhere so you don't hear an echo.
 
@@ -33,7 +33,7 @@ This is different from the Mac app, where macOS can send one stream to many devi
   has the same Bluetooth delay but no capture step.
 - Many phones cannot use two Bluetooth audio devices at once. Speaker/wired/USB + one Bluetooth
   device is the combination most likely to work. Samsung "Dual Audio" and Pixel/LE Audio
-  "Audio Sharing" are system features that do two Bluetooth devices; ShareSound does not replace them.
+  "Audio Sharing" are system features that do two Bluetooth devices; SoundShare does not replace them.
 - Apps can opt out of being copied. Some streaming/DRM apps stay silent in the copy.
 - Phone calls and system sounds are not copied.
 - The phone speaker is not offered: it can't be shared reliably. Any output that fails to play alongside the others is hidden automatically.
@@ -67,5 +67,5 @@ The UI uses Material 3 in black, white and grey and the animated logo ported fro
 | `OutputModel.swift` | `ShareState.kt` | State: outputs, selection, volume, status |
 | `CoreAudioSystem.swift` | `AudioOutputs.kt` | Finds output devices |
 | `SharingSession.swift` | `MirrorEngine.kt` + `ShareService.kt` | Starts/stops sharing, cleans up |
-| `ShareSoundApp.swift` | `MainActivity.kt` + `ui/ShareSoundScreen.kt` | Screen |
-| `Brand/sharesound.svg` | `res/drawable/ic_logo.xml` | Logo |
+| `SoundShareApp.swift` | `MainActivity.kt` + `ui/SoundShareScreen.kt` | Screen |
+| `Brand/soundshare.svg` | `res/drawable/ic_logo.xml` | Logo |

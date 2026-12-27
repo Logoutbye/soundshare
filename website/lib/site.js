@@ -9,8 +9,8 @@ export const config = {
 };
 export const mail = (subject) => `mailto:${config.email}?subject=${encodeURIComponent(subject)}`;
 export const link = {
-  mac: config.mac || mail("Send me ShareSound for Mac"),
-  android: config.android || mail("Send me ShareSound for Android"),
+  mac: config.mac || mail("Send me SoundShare for Mac"),
+  android: config.android || mail("Send me SoundShare for Android"),
   github: config.github,
 };
 // Add a line here each time something new is tested.

@@ -3,19 +3,22 @@ set -e
 
 cd "$(dirname "$0")"
 
-APP="build/ShareSound.app"
+APP="build/SoundShare.app"
 CONTENTS="$APP/Contents"
+ICONS=".build/SoundShare.iconset"
 
-echo "Building ShareSound..."
+echo "Building SoundShare..."
 swift build -c release
 
 echo "Creating app bundle..."
 rm -rf "$APP"
 mkdir -p "$CONTENTS/MacOS"
-mkdir -p "$CONTENTS/Resources"
+mkdir -p "$CONTENTS/Resources" "$ICONS"
 
-cp .build/release/ShareSound "$CONTENTS/MacOS/ShareSound"
-cp ../ShareSound.icns "$CONTENTS/Resources/AppIcon.icns"
+cp .build/release/SoundShare "$CONTENTS/MacOS/SoundShare"
+swiftc Sources/SoundShare/SoundShareMark.swift Checks/DrawIcon.swift -o .build/draw-icon
+.build/draw-icon "$ICONS"
+iconutil -c icns "$ICONS" -o "$CONTENTS/Resources/SoundShareIcon.icns"
 
 cat > "$CONTENTS/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -23,13 +26,13 @@ cat > "$CONTENTS/Info.plist" <<'PLIST'
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key>
-    <string>ShareSound</string>
+    <string>SoundShare</string>
     <key>CFBundleIdentifier</key>
-    <string>com.sharesound.app</string>
+    <string>com.soundshare.app</string>
     <key>CFBundleName</key>
-    <string>ShareSound</string>
+    <string>SoundShare</string>
     <key>CFBundleDisplayName</key>
-    <string>ShareSound</string>
+    <string>SoundShare</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleVersion</key>
@@ -37,7 +40,7 @@ cat > "$CONTENTS/Info.plist" <<'PLIST'
     <key>CFBundleShortVersionString</key>
     <string>1.0</string>
     <key>CFBundleIconFile</key>
-    <string>AppIcon</string>
+    <string>SoundShareIcon</string>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
     <key>NSHighResolutionCapable</key>

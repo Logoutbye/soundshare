@@ -1,4 +1,4 @@
-package dev.sharesound.android
+package dev.soundshare.android
 
 import android.Manifest
 import android.content.Intent
@@ -12,8 +12,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import dev.sharesound.android.ui.ShareSoundScreen
-import dev.sharesound.android.ui.ShareSoundTheme
+import dev.soundshare.android.ui.SoundShareScreen
+import dev.soundshare.android.ui.SoundShareTheme
 
 class MainActivity : ComponentActivity() {
     private var startAfterPermissions = false
@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
                 if (granted(Manifest.permission.RECORD_AUDIO)) requestCapture()
                 else ShareState.failed(
                     "Android needs the microphone permission to copy other apps’ sound. " +
-                        "ShareSound never records you.",
+                        "SoundShare never records you.",
                 )
             }
         }
@@ -51,8 +51,8 @@ class MainActivity : ComponentActivity() {
             permissions.launch(arrayOf(Manifest.permission.BLUETOOTH_CONNECT))
         }
         setContent {
-            ShareSoundTheme {
-                ShareSoundScreen(onStart = ::beginSharing, onStop = ::stopSharing)
+            SoundShareTheme {
+                SoundShareScreen(onStart = ::beginSharing, onStop = ::stopSharing)
             }
         }
     }

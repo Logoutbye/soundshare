@@ -1,7 +1,7 @@
 import XCTest
 import AudioBus
 import CoreAudio
-@testable import ShareSound
+@testable import SoundShare
 
 final class IndependentAudioTests: XCTestCase {
     func testIndependentRoutingDefaultsOnAndRespectsExplicitChoice() throws {
@@ -20,8 +20,8 @@ final class IndependentAudioTests: XCTestCase {
     }
 
     func testAudioProcessIdentity() throws {
-        guard ProcessInfo.processInfo.environment["SHARESOUND_DISCOVERY"] == "1" else {
-            throw XCTSkip("Set SHARESOUND_DISCOVERY=1 to check the Mac’s live audio process identity.")
+        guard ProcessInfo.processInfo.environment["SOUNDSHARE_DISCOVERY"] == "1" else {
+            throw XCTSkip("Set SOUNDSHARE_DISCOVERY=1 to check the Mac’s live audio process identity.")
         }
         if #available(macOS 14.2, *) {
             _ = try CoreAudioSystem().outputs()
@@ -30,8 +30,8 @@ final class IndependentAudioTests: XCTestCase {
     }
 
     func testPrivateInputWithOnlyTestProcess() throws {
-        guard #available(macOS 14.2, *), ProcessInfo.processInfo.environment["SHARESOUND_PRIVATE_CHECK"] == "1" else {
-            throw XCTSkip("Set SHARESOUND_PRIVATE_CHECK=1 to test a tap of this test process alone.")
+        guard #available(macOS 14.2, *), ProcessInfo.processInfo.environment["SOUNDSHARE_PRIVATE_CHECK"] == "1" else {
+            throw XCTSkip("Set SOUNDSHARE_PRIVATE_CHECK=1 to test a tap of this test process alone.")
         }
         let audio = CoreAudioSystem()
         let initial = try audio.defaultDevice()
@@ -48,8 +48,8 @@ final class IndependentAudioTests: XCTestCase {
     }
 
     func testLiveListenerContinuity() throws {
-        guard ProcessInfo.processInfo.environment["SHARESOUND_SILENT_OUTPUTS"] == "1" else {
-            throw XCTSkip("Set SHARESOUND_SILENT_OUTPUTS=1 to run silent hardware checks.")
+        guard ProcessInfo.processInfo.environment["SOUNDSHARE_SILENT_OUTPUTS"] == "1" else {
+            throw XCTSkip("Set SOUNDSHARE_SILENT_OUTPUTS=1 to run silent hardware checks.")
         }
         let audio = CoreAudioSystem()
         let before = try audio.defaultDevice()

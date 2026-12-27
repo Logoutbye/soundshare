@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "ShareSound",
+    name: "SoundShare",
     platforms: [.macOS(.v14)],
     targets: [
         .target(name: "AudioBus"),
-        .executableTarget(name: "ShareSound", dependencies: ["AudioBus"]),
-        .testTarget(name: "ShareSoundTests", dependencies: ["ShareSound"])
+        .executableTarget(name: "SoundShare", dependencies: ["AudioBus"]),
+        .testTarget(name: "SoundShareTests", dependencies: ["SoundShare"])
     ]
 )

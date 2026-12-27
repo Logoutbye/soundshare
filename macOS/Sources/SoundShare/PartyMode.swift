@@ -154,7 +154,7 @@ final class PartyMode {
         guard session != nil else { return }
         let center = MPNowPlayingInfoCenter.default()
         center.nowPlayingInfo = [
-            MPMediaItemPropertyTitle: "ShareSound · Party Mode",
+            MPMediaItemPropertyTitle: "SoundShare · Party Mode",
             MPNowPlayingInfoPropertyIsLiveStream: true,
             MPNowPlayingInfoPropertyPlaybackRate: 1.0
         ]

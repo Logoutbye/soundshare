@@ -1,6 +1,6 @@
 import CoreAudio
 import XCTest
-@testable import ShareSound
+@testable import SoundShare
 
 private final class Devices: AudioSystem {
     var ports = (1...4).map { Output(id: "port\($0)", device: UInt32($0), name: "Output \($0)",

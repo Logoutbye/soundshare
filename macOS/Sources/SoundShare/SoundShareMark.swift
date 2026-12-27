@@ -1,10 +1,10 @@
 import AppKit
 import CoreGraphics
 
-/// Vector version of Brand/sharesound.svg; the transparent form is a menu-bar template.
-enum ShareSoundMark {
+/// Vector version of Brand/soundshare.svg; the transparent form is a menu-bar template.
+enum SoundShareMark {
     static let appIconImage: NSImage = {
-        guard let url = Bundle.main.url(forResource: "ShareSoundIcon", withExtension: "icns"),
+        guard let url = Bundle.main.url(forResource: "SoundShareIcon", withExtension: "icns"),
               let image = NSImage(contentsOf: url) else { return menuBarImage }
         return image
     }()
@@ -53,7 +53,7 @@ enum ShareSoundMark {
             return true
         }
         image.isTemplate = true
-        image.accessibilityDescription = "ShareSound"
+        image.accessibilityDescription = "SoundShare"
         return image
     }()
 }

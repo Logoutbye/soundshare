@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "dev.sharesound.android"
+    namespace = "dev.soundshare.android"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "dev.sharesound.android"
+        applicationId = "dev.soundshare.android"
         minSdk = 29          // Android 10: first version with audio playback capture
         targetSdk = 35
         versionCode = 1
